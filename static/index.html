@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Irrigation - Digital Twin</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Irrigation &amp; Precision Agriculture</h1>
+    <p>Field-01 digital twin: live sensors &rarr; Decision Tree &rarr; RAG &rarr; LLM &rarr; person approves &rarr; saved in the database</p>
+    <p id="metrics"></p>
+  </header>
+
+  <!-- the tab bar -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="live">Live dashboard</button>
+    <button class="tab" data-tab="saved">Saved data <span id="savedCount" class="count">0</span></button>
+  </nav>
+
+  <!-- ===================== TAB 1: LIVE DASHBOARD ===================== -->
+  <div id="tab-live">
+    <div class="strip">
+      <span id="liveDot" class="dot"></span>
+      <b id="liveText">Connecting...</b>
+      <span id="liveInfo"></span>
+      <span class="spacer"></span>
+      <label>Sensor data:
+        <select id="scenario"></select>
+      </label>
+      <button id="pauseBtn" class="small">Pause</button>
+    </div>
+
+    <main>
+      <!-- 1. sensors -->
+      <section class="wide">
+        <h2>1. Live sensor readings <small id="readingInfo"></small></h2>
+        <div class="tiles" id="tiles"></div>
+        <svg id="chart" viewBox="0 0 640 170"></svg>
+      </section>
+
+      <!-- 2. decision tree -->
+      <section>
+        <h2>2. Decision Tree says</h2>
+        <div id="status" class="status">...</div>
+        <p id="action"></p>
+        <div class="twin">
+          <div id="irrigation" class="lamp">Irrigation: OFF</div>
+          <div id="decisionLamp" class="lamp">Waiting for a person</div>
+        </div>
+        <div class="two">
+          <button id="approve">Approve action</button>
+          <button id="reject" class="grey">Reject</button>
+        </div>
+        <p id="decisionMsg" class="msg"></p>
+      </section>
+
+      <!-- 4. llm -->
+      <section>
+        <h2>3. LLM answer <span id="mode" class="badge"></span></h2>
+        <p id="answer"></p>
+      </section>
+
+      <!-- 3. rag -->
+      <section class="wide">
+        <h2>4. RAG: top 2 passages from my knowledge base</h2>
+        <div id="passages"></div>
+      </section>
+
+      <!-- 5. person adds information -->
+      <section>
+        <h2>5. Add your own information</h2>
+        <p class="hint" id="noteTarget"></p>
+        <form id="noteForm">
+          <label>Your name
+            <input type="text" id="author" maxlength="40" placeholder="for example Abdujalol">
+          </label>
+          <label>What do you see in the field?
+            <select id="observation">
+              <option value="">- choose -</option>
+              <option>Soil looks dry</option>
+              <option>Soil looks OK</option>
+              <option>Soil is too wet</option>
+              <option>Leaves are wilting</option>
+              <option>Pests or disease</option>
+              <option>Sensor looks wrong</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>What did you do?
+            <select id="actionTaken">
+              <option value="">- nothing yet -</option>
+              <option>Watered by hand</option>
+              <option>Stopped irrigation</option>
+              <option>Checked the sensor</option>
+              <option>Checked the valve</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Note
+            <textarea id="note" rows="3" maxlength="1000" placeholder="Write anything the sensors cannot see"></textarea>
+          </label>
+          <div class="two">
+            <button type="submit">Save information</button>
+            <button type="button" id="followLatest" class="grey" hidden>Follow latest reading</button>
+          </div>
+          <p id="noteMsg" class="msg"></p>
+        </form>
+      </section>
+
+      <section>
+        <h2>Notes on the latest reading</h2>
+        <div id="noteList"></div>
+      </section>
+
+      <!-- manual reading -->
+      <section class="wide">
+        <details>
+          <summary>Enter a reading by hand (instead of the sensors)</summary>
+          <div class="buttons">
+            <button class="scenario" data-values="45,26,45,55">Normal</button>
+            <button class="scenario" data-values="18,31,45,41">Soil drying</button>
+            <button class="scenario" data-values="36,34,60,34">Heat stress</button>
+            <button class="scenario" data-values="82,24,40,72">Overwatering</button>
+          </div>
+          <div class="sliders" id="sliders"></div>
+          <button id="sendManual">Send this reading</button>
+          <span id="manualMsg" class="msg"></span>
+          <p class="hint">Tip: press Pause above first, so the next simulator reading does not replace yours on the screen.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== TAB 2: SAVED DATA ===================== -->
+  <div id="tab-saved" hidden>
+    <div class="page">
+      <div class="tiles" id="stats"></div>
+
+      <div class="filters">
+        <label>Status
+          <select id="fStatus">
+            <option value="">All</option>
+            <option>OPTIMAL</option>
+            <option>NEEDS_WATER</option>
+            <option>RISK_OF_ROT</option>
+          </select>
+        </label>
+        <label>Source
+          <select id="fSource">
+            <option value="">All</option>
+            <option value="simulator">Simulator</option>
+            <option value="sensor">Real sensor</option>
+            <option value="manual">Typed by hand</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="fNotes"> Only with human notes</label>
+        <span class="spacer"></span>
+        <a class="button" href="/api/export.csv" download>Download CSV</a>
+      </div>
+
+      <div id="newBanner" class="banner" hidden></div>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Time</th><th>Source</th><th>Moisture</th><th>Temp</th><th>Light</th><th>Humidity</th>
+                <th>Status</th><th>Person</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="emptyText" class="hint" hidden>Nothing saved yet. New readings are saved automatically.</p>
+      <p class="hint"><span id="shownText"></span> Click a row to see the LLM answer and to add information.</p>
+      <button id="moreBtn" class="grey" hidden>Load more</button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

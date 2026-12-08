@@ -1,0 +1,129 @@
+[
+ {
+  "id": "K1",
+  "st": [
+   "OPTIMAL",
+   "NEEDS_WATER"
+  ],
+  "src": "FAO, Irrigation scheduling (Pressurized Irrigation Techniques, ch. 6)",
+  "url": "https://www.fao.org/docrep/pdf/010/a1336e/a1336e06.pdf",
+  "text": "Readily available moisture is the share of the soil's available water that plants take up without stress. The permissible depletion fraction p sets how far it may drop before irrigation; lower depletion gives better crop development and yield.",
+  "summary": "Plants use water without stress only until depletion reaches the permissible limit, so keeping moisture in range protects yield."
+ },
+ {
+  "id": "K2",
+  "st": [
+   "NEEDS_WATER"
+  ],
+  "src": "FAO, Irrigation scheduling (ch. 6)",
+  "url": "https://www.fao.org/docrep/pdf/010/a1336e/a1336e06.pdf",
+  "text": "Net irrigation dose equals available water times permissible depletion times root depth. Once soil moisture depletion reaches the permissible limit, irrigate to refill the deficit.",
+  "summary": "Once depletion reaches the permissible limit, irrigate to refill the deficit."
+ },
+ {
+  "id": "K3",
+  "st": [
+   "NEEDS_WATER",
+   "OPTIMAL"
+  ],
+  "src": "FAO, Simple estimation of crop water requirements (W3094E, ch. 5)",
+  "url": "https://www.fao.org/3/W3094E/w3094e06.htm",
+  "text": "Irrigation scheduling answers two questions: when to irrigate and how much water to apply. Under conventional scheduling the answer to when is as the reservoir of available soil moisture in the root zone is nearly depleted.",
+  "summary": "Irrigate when the root-zone water reservoir is nearly depleted."
+ },
+ {
+  "id": "K4",
+  "st": [
+   "OPTIMAL",
+   "NEEDS_WATER"
+  ],
+  "src": "Clemson Cooperative Extension, Irrigation scheduling: Checkbook vs FAO-56",
+  "url": "https://lgpress.clemson.edu/publication/irrigation-scheduling-methods-checkbook-vs-fao-56/",
+  "text": "Management allowed depletion is the fraction of total available water that can be used before irrigating. Good scheduling keeps moisture in a healthy range and can cut water and energy costs by up to 35 percent in Nebraska studies; soil moisture sensors give real-time data.",
+  "summary": "Keeping moisture in the managed range also saves water and energy."
+ },
+ {
+  "id": "K5",
+  "st": [
+   "OPTIMAL",
+   "NEEDS_WATER"
+  ],
+  "src": "Groundnut CROPWAT deficit irrigation study (MASU Journal)",
+  "url": "https://masujournal.org/store_file/archive/97-4-6-145-148.pdf",
+  "text": "Allowing depletion of up to 60 percent of total available soil moisture gave stress-free full irrigation; depletion factors of 0.75 to 0.80 meant deliberate deficit irrigation.",
+  "summary": "Depletion up to about 60 % of available water is still stress-free."
+ },
+ {
+  "id": "K6",
+  "st": [
+   "RISK_OF_ROT"
+  ],
+  "src": "UC IPM, Aeration deficit",
+  "url": "https://ipm.ucanr.edu/PMG/GARDEN/ENVIRON/aeration.html",
+  "text": "Excess soil moisture blocks oxygen movement and leaves few air-filled pores. Short-term waterlogging causes wilting and leaf drop, and sometimes kills the whole plant.",
+  "summary": "Excess moisture blocks oxygen in the soil pores and can kill the plant."
+ },
+ {
+  "id": "K7",
+  "st": [
+   "RISK_OF_ROT"
+  ],
+  "src": "UC IPM, Water deficit and excess",
+  "url": "https://ipm.ucanr.edu/PMG/GARDEN/ENVIRON/poorwater.html",
+  "text": "Overirrigation with poor drainage causes oxygen deficit. Prolonged saturation kills roots, so the plant cannot take up water and shows wilting that looks like drought, and root rot pathogens such as Phytophthora take hold.",
+  "summary": "Wilting here can look like drought, so adding water would raise the rot risk."
+ },
+ {
+  "id": "K8",
+  "st": [
+   "OPTIMAL",
+   "RISK_OF_ROT"
+  ],
+  "src": "Missouri Botanical Garden, Overwatering",
+  "url": "https://www.missouribotanicalgarden.org/gardens-gardening/your-garden/help-for-the-home-gardener/advice-tips-resources/insects-pests-and-problems/environmental/overwatering",
+  "text": "The soil surface dries first and does not show what happens near the roots. Check moisture in the root zone with a probe, and inspect before adding more water when soil is wet and smells sour.",
+  "summary": "Check the root zone with a probe, because the surface dries first."
+ },
+ {
+  "id": "K9",
+  "st": [
+   "NEEDS_WATER"
+  ],
+  "src": "University of Arizona Extension, Understanding vapor pressure deficit",
+  "url": "https://extension.arizona.edu/publication/what-air-telling-you-understanding-vapor-pressure-deficit-and-why-it-matters-yuma",
+  "text": "Vapor pressure deficit measures how strongly the air pulls water from the crop. It rises as temperature rises and humidity falls, so it shows crop water demand better than temperature or humidity alone; long high-VPD periods reduce growth and yield.",
+  "summary": "Hot, dry air raises vapor pressure deficit, which means higher crop water demand."
+ },
+ {
+  "id": "K10",
+  "st": [
+   "NEEDS_WATER"
+  ],
+  "src": "Massmann, Gentine & Lin (2019), When does VPD drive or reduce evapotranspiration?",
+  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6919419/",
+  "text": "Higher vapor pressure deficit increases the atmosphere's demand for water. Plants can close stomata to limit loss, but past their limit more evaporation follows, so hot dry air dries the root zone faster.",
+  "summary": "Higher atmospheric demand dries the root zone faster."
+ },
+ {
+  "id": "K11",
+  "st": [
+   "NEEDS_WATER"
+  ],
+  "src": "Potato study on high VPD and soil drying (PMC9105088)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9105088",
+  "text": "High temperature combined with low relative humidity doubles the stress on plants that are also in drying soil, reducing growth and water-use efficiency.",
+  "summary": "Heat plus low humidity doubles the stress on plants in drying soil."
+ },
+ {
+  "id": "K12",
+  "st": [
+   "OPTIMAL",
+   "NEEDS_WATER",
+   "RISK_OF_ROT"
+  ],
+  "src": "Project design rule (own)",
+  "url": "",
+  "text": "Project thresholds are simplified for the synthetic dataset: target soil moisture 30 to 70 percent. A person approves every recommendation before any irrigation valve changes.",
+  "summary": "Project rule: a person approves before any valve changes."
+ }
+]

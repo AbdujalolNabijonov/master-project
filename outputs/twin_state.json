@@ -1,0 +1,20 @@
+{
+  "field_id": "Field-01",
+  "time": "2026-12-08T18:35:05",
+  "reading_id": 43,
+  "sensors": {
+    "soil_moisture": 87.8,
+    "temperature": 23.9,
+    "light": 40.2,
+    "humidity": 74.7
+  },
+  "status": "RISK_OF_ROT",
+  "recommended_action": "Stop irrigation and have a person inspect the field.",
+  "passages_used": [
+    "K6",
+    "K7"
+  ],
+  "llm_mode": "live Groq",
+  "human_decision": "rejected",
+  "irrigation": "OFF"
+}
